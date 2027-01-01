@@ -1,0 +1,89 @@
+/* The pearl strand is drawn by Three.js. The window around it is both
+   the pointer target and the label for a particular part of a quantity. */
+#hud .buoy-proof{
+  border-radius:100px;border:1.45px solid #a0edffd1;
+  background:linear-gradient(176deg,#74c8ee16,#03223c14);
+  box-shadow:inset 0 -3px 13px #07163654,inset 0 2px 7px #c7fcff16,0 4px 13px #0012242c;
+  transition:border-color .17s,box-shadow .21s,background-color .18s;
+}
+#hud .buoy-proof[data-piece="seal"]{
+  color:#053e4b;border:1px solid #c8fbff;
+  background:linear-gradient(165deg,#c2ffed,#65deed 73%,#52bebf);
+  box-shadow:inset 0 2px 3px #ffffff9c,inset 0 -3px 5px #04789069,0 4px 18px #00234084;
+  text-shadow:none;font-size:clamp(16px,min(4.7vw,3.25vh),26px);font-weight:750;
+}
+.buoy-proof[data-piece="seal"] span{display:flex;align-items:center;justify-content:center;gap:.27em}
+.buoy-proof[data-piece="seal"] svg{width:1.02em;height:1.02em}
+#hud .buoy-proof[data-piece="clam"]{border-radius:39%;border-color:#eed5acc9}
+#hud .buoy-proof.is-lit{
+  border-color:#ffdc80;border-width:2.4px;
+  box-shadow:inset 0 0 14px #ffc64e4a,0 0 13px #ffcc632c;
+  background-color:#ffc75a0c
+}
+#hud .buoy-proof.beacon{--glow:#fffaba;box-shadow:0 0 14px #ffe98478}
+#hud .buoy-proof.sending:not([data-piece="seal"]){border-color:#d5fff8;border-style:dashed;box-shadow:0 0 11px #90fff669}
+#hud .buoy-proof.is-lit .strand-spot{
+  position:absolute;right:-.31em;top:-.34em;border-radius:50%;
+  display:grid;place-items:center;color:#472c02;background:#ffda7a;
+  border:1px solid #fff7cd;box-shadow:0 2px 7px #35190569;
+  font-size:clamp(14px,min(4.5vw,2.76vh),23px);width:1.24em;height:1.24em
+}
+.strand-spot svg{width:.88em;height:.88em;stroke-width:3}
+.strand-title{
+  position:absolute;display:flex;justify-content:center;align-items:center;
+  font-size:clamp(16px,min(4.85vw,4.02vh),27px);line-height:1.45;font-weight:680;
+  color:#efffff;text-shadow:0 1px 6px #001230,0 0 15px #005980;
+}
+/* A row label is a direct hit target only when it names one entire strand. */
+#hud .buoy-proof:enabled .strand-title.joins-strand{pointer-events:auto;height:100%;cursor:pointer}
+#hud .buoy-proof.is-lit .strand-title.joins-strand{color:#ffe084}
+[data-activity="proof"] .help-bar{pointer-events:none}
+[data-activity="proof"] .lesson-cue{font-variant-numeric:tabular-nums}
+[data-skill="workshop"] .lesson-cue{line-break:strict}
+@media(max-height:430px) and (orientation:landscape){
+  #hud .buoy-proof[data-piece="seal"]{font-size:15px}
+  .strand-title{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#hud .buoy-proof{transition:none}}
+
+
+.three-clues,.relative-aid{
+  color:#effff9;text-align:center;line-height:1.32;background:linear-gradient(130deg,#064564e3,#002b45df);
+  border:1px solid #b0faff63;padding:.56em 1.03em;border-radius:1.02em;text-shadow:0 1px #021730;
+}
+.three-clues{display:flex;align-items:center;justify-content:space-around;gap:.92em}
+.three-clues>span{display:grid;gap:.18em;justify-items:center;white-space:nowrap}
+.three-clues b{font-size:1.17em;color:#ffeab4}
+.three-clues small{font-size:.96em}
+.three-clues>i{height:2.52em;width:1px;background:#c7f8ff59}
+.three-clues em{font-style:normal;margin:0 .18em;position:relative;padding:0 .46em .39em;color:#ffe7a6;border-bottom:2px solid #edcb7c}
+.three-clues em:after{
+ content:"";width:.44em;height:.44em;position:absolute;right:0;bottom:-1px;rotate:45deg;
+ border-style:solid;border-width:2px 2px 0 0;border-color:#edcb7c;transform-origin:bottom right
+}
+.relative-aid{display:grid;gap:.49em;width:min(95vw,22em);padding:.75em .9em}
+.relative-aid i{background:linear-gradient(#97e2fb,#297ea9);border:1px solid #a9e1ff;border-radius:.3em}
+#hud .buoy-proof:focus-visible{outline:3px solid #fff8b9;outline-offset:3px;box-shadow:0 0 19px #fb9b2b99}
+#hud .buoy-proof:disabled{opacity:1}
+[data-skill="workshop"] .lesson-cue .whole{white-space:nowrap}
+
+
+#hud .buoy.buoy-proof.filled:not(.buoy-shell){opacity:1}
+[data-skill="workshop"] .help-bar{letter-spacing:.012em;text-wrap:balance}
+@media(max-height:530px){
+  [data-skill="workshop"] .help-bar{gap:.47em;padding-inline:.7em}
+  [data-skill="workshop"] .help-bar>div{font-size:.81em}
+}
+/* Align the same amount in the two rows. A 2-unit difference
+   occupies 2/10 of a 10-unit bar even when the phone is narrow. */
+.sea-aid.relative-aid{grid-template-columns:minmax(0,1fr);justify-content:stretch;width:min(93vw,23em)}
+.relative-aid>span{display:grid;align-items:center;white-space:nowrap;width:100%}
+.relative-aid b{width:auto;font-size:.95em;text-align:left}
+.relative-aid i,.relative-aid em{width:auto;height:1.29em;border-radius:.22em}
+.relative-aid em{
+ display:grid;place-items:center;container-type:inline-size;font-size:1em;font-weight:700;
+ background:#d8a34e1e;border:1.5px dashed #ffd57b;color:#ffe59f;font-style:normal
+}
+.relative-aid em small{font-size:min(.96em,51cqw);line-height:1}
+@container (width < 3.5em){.relative-aid em small span{display:none}}
+

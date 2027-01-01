@@ -1,0 +1,185 @@
+/* Three.js-rendered miniatures. The glow can move, the object stays true. */
+.charts-right,.trophy-aisle,.case-line>div,.wear-gem,.show-jewels{display:flex;align-items:center}
+.charts-right{gap:.72em}
+.trophy-aisle{
+  min-height:43px;border:1px solid #f4d69d77;border-radius:60px;
+  background:linear-gradient(173deg,#99713f56,#63451521);gap:.49em;
+  padding:.34em 1.16em .34em .72em;color:var(--parchment);font-size:.93em
+}
+.keepsake-art{display:block;object-fit:contain;pointer-events:none}
+.trophy-aisle img{width:1.91em;height:1.91em;filter:drop-shadow(0 1px 3px #02111b)}
+.trophy-aisle b{white-space:nowrap}
+.trophy-aisle small{font:600 1.15em/1 var(--number)}
+.trophy-aisle:hover,.story-compare:hover,.wear-toggle:hover{border-color:#fff;color:#fff}
+.new-gift{display:grid;place-items:center;border-radius:50%;height:96%;aspect-ratio:1;position:absolute;inline-size:auto;isolation:isolate}
+.souvenir .new-gift img{max-width:96%;height:92%;width:96%;filter:drop-shadow(0 5px 12px #001027ba) drop-shadow(0 -1px 14px #fffbc646)}
+.new-gift:before,.gem-lit:before{
+  content:'';position:absolute;inset:2%;border-radius:50%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 4deg,#fff5cc29 2deg,transparent 8deg 21deg),
+    radial-gradient(circle,#fff1c696,transparent 68%);
+  mask-image:radial-gradient(ellipse,#000 43%,transparent 70%);scale:1.52;
+  animation:lanternSpin 47s linear infinite
+}
+@keyframes lanternSpin{to{rotate:360deg}}
+.new-gift:hover img{filter:drop-shadow(0 4px 16px #fff3bb8a)}
+.edu-keepsake .shell-row{gap:min(1.7vw,.6em);font-size:1em;padding:0 .2em}
+.shell-row span{display:grid;place-items:center;height:clamp(31px,5.3vh,71px);aspect-ratio:1}
+.shell-row img{height:100%;width:100%}
+.shell-row span:not(.kept,.now) img{filter:grayscale(1) brightness(1.5);opacity:.28}
+.show-jewels{font-size:1em;text-align:center;color:#c9f4ff;gap:.1em;white-space:nowrap;padding:.66em .2em .58em .52em;flex-shrink:0}
+.show-jewels .icon{fill:none}
+.show-jewels:hover{color:white}
+.treasure-gallery .learning-wrap{max-width:1260px;height:min(100%,1060px);gap:clamp(13px,2.23vh,38px)}
+.jewel-scroll{flex:1;display:flex;flex-direction:column;gap:inherit;min-height:0}
+.gem-panel{
+  position:relative;display:grid;grid-template-columns:47% 53%;align-items:center;
+  background:linear-gradient(90deg,#031a2b2e,#0123347d 30%,#032237f3 51%,#032033fb),var(--postcard) 22% center/cover;
+  min-height:0;isolation:isolate;border-radius:22px;flex:1;border:1px solid #bcedff38;overflow:hidden
+}
+.gem-panel:before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle at 21% 45%,#00cdff42,transparent 32%),linear-gradient(0deg,#01192968,transparent 26%)
+}
+.gem-lit{display:grid;place-items:center;place-self:center;position:relative;isolation:isolate;aspect-ratio:1;height:min(41vh,34vw,446px)}
+.gem-lit img{width:100%;height:100%;object-fit:contain;position:absolute;filter:drop-shadow(0 8px 20px #001023cc)}
+.gem-lit:after{content:'';inset:-4%;position:absolute;border-radius:50%;border:1px solid #ffd89661;outline:1px dashed #ffeabd47;outline-offset:7px}
+.relic-book{min-width:0;display:flex;flex-direction:column;gap:clamp(7px,1.33vh,22px);padding:1.35em 9% 1.35em 0}
+.relic-book>small,.case-line small{display:block;font-size:.98em;color:var(--parchment);letter-spacing:.12em}
+.relic-book h3{font-size:clamp(30px,min(4vw,6.5vh),78px);letter-spacing:.06em;line-height:1.15}
+.relic-book p{font-size:1.06em;line-height:1.62;color:#dceef5}
+.relic-book .dye{font-size:.94em}
+.case-line{
+  border-block:1px solid #edfeff33;display:grid;gap:3px;
+  margin-block:.28em;padding:.49em 0 .74em
+}
+.case-line>div{justify-content:space-between;gap:.7em}
+.case-line p{color:#fff;font-size:clamp(18px,1.63vw,29px);max-width:26em}
+.case-line .repeat-voice{min-width:43px;width:2.56em;height:2.56em;min-height:43px;display:grid;background:#81edff21;color:#dbffff;place-items:center;border-radius:50%;border:1px solid #a4edff4a}
+.story-compare{padding:.46em .79em;border:1px solid #7eecfa38;border-radius:40px;background:#a0f1ff10;font-size:.88em;color:#bbf2ff}
+.wear-gem{gap:1em;justify-content:start}
+.wear-gem .gold{min-width:min(15vw,236px);font-size:clamp(18px,min(2vw,3.3vh),29px);height:clamp(49px,7.4vh,80px)}
+.wear-toggle{color:#ecfffb;display:inline-flex;align-items:center;gap:.46em;border-radius:50px;border:1px solid #b1e8f65e;min-height:47px;padding:.84em 1.38em}
+.wear-toggle[aria-pressed=true]{background:#5df5df1a;color:#84f8e3}
+.relic-row{display:grid;grid-template-columns:repeat(6,1fr);gap:min(1.06vw,17px);padding:4px}
+.relic-row button{
+  position:relative;display:grid;justify-items:center;padding:.74em .42em;gap:.53em;
+  border-radius:16px;background:linear-gradient(165deg,#18435aaf,#082735a1);
+  border:1px solid #b9f4ff40
+}
+.relic-row button img{width:min(7vw,10vh);height:min(7vw,10vh);filter:drop-shadow(0 2px 5px #02162a)}
+.relic-row button>.icon{position:absolute;top:10%;right:8%;color:#ddf2f1;font-size:1em}
+.relic-row span{font-size:.98em;letter-spacing:.07em}
+.relic-row .unlit img{filter:grayscale(1);opacity:.5}
+.relic-row .lit svg{color:#98ffdb}
+.relic-row [aria-pressed=true]{box-shadow:0 0 0 2px #ffdd91;border-color:#fffbbe;background:#174d5c99;color:#ffe4ab}
+.relic-row button:hover{border-color:#e4f7fd}
+@media(max-width:950px),(max-height:610px){
+ .trophy-aisle small{display:none}
+ .trophy-aisle{padding:.34em .87em .34em .52em}
+ .case-line{margin-block:.12em}
+ .relic-book{gap:.38em;padding-right:5%}
+ .wear-toggle{padding:.57em 1em}
+ .gem-panel{grid-template-columns:42% 58%}
+ .relic-row button{padding:.49em .25em;gap:.32em}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-aspect-ratio:9/10){
+ .charts-right{gap:.4em}
+ .charts-right .say-toggle{padding:.46em .8em}
+ .trophy-aisle{min-height:40px;gap:.23em;padding:.25em .72em .25em .35em}
+ .trophy-aisle img{width:1.73em;height:1.73em}
+ .treasure-gallery .learning-wrap{gap:min(2vh,18px)}
+ .gem-panel{grid-template-columns:1fr;grid-template-rows:40% 60%;background:linear-gradient(0deg,#012338 57%,#02192b44),var(--postcard) 50% /cover}
+ .gem-lit{height:min(39vw,20vh)}
+ .relic-book{padding:.1em 5% .6em;align-self:center;gap:.31em}
+ .relic-book h3{font-size:clamp(23px,6.43vw,38px)}
+ .relic-book>small,.relic-book h3,.relic-book .dye{text-align:center}
+ .relic-book>small,.relic-book .dye{font-size:.92em}
+ .case-line{padding:.24em 0 .37em}
+ .case-line>div{gap:.47em}
+ .case-line p{font-size:clamp(16px,4.33vw,22px)}
+ .case-line .repeat-voice{width:2.42em;height:2.42em}
+ .wear-gem .gold{min-width:41%;height:min(47px,7.5vh)}
+ .wear-gem{justify-content:center;gap:.68em;padding-top:.35em}
+ .wear-toggle{min-height:43px}
+ .relic-row{grid-template-columns:repeat(3,1fr);gap:8px}
+ .relic-row button{padding:.34em .23em;display:flex;justify-content:center;gap:.25em;align-items:center;border-radius:12px}
+ .relic-row button img{width:min(10vw,6.93vh);height:min(10vw,6.93vh)}
+ .relic-row span{font-size:clamp(12px,3.12vw,17px);letter-spacing:0}
+ .relic-row button>.icon{display:none}
+ .edu-keepsake .shell-row{gap:.23em}
+ .shell-row span{height:min(8.48vw,5.9vh)}
+ .show-jewels{padding-left:.27em;font-size:.87em}
+}
+@media(max-width:390px) and (max-aspect-ratio:1){
+ .charts-right .say-toggle{overflow:hidden;font-size:0;width:41px;height:41px;min-width:41px;border-radius:50%;padding:0;justify-content:center}
+ .charts-right .say-toggle .icon{width:19px;height:19px}
+ .learn-chart .ed-top{gap:2px}
+ .trophy-aisle{padding-left:.4em;font-size:.92em}
+ .treasure-gallery .ed-top{gap:5px}
+ .treasure-gallery .collect-score{font-size:.92em}
+ .new-gift{height:88%}
+ .edu-keepsake .shell-row{gap:.16em;padding:0}
+}
+@media(max-height:705px) and (max-aspect-ratio:1){
+ .gem-lit{height:min(36vw,17vh)}
+ .gem-panel{grid-template-rows:32% 68%}
+ .relic-book>small{display:none}
+ .relic-book .dye{font-size:.86em}
+ .relic-book{gap:.13em}
+ .case-line p{font-size:15px}
+ .story-compare{font-size:13px}
+ .case-line small{font-size:13px}
+ .relic-book h3{font-size:22px}
+ .case-line{gap:0}
+ .wear-gem{gap:.48em}
+ .wear-toggle{padding:.42em .7em;min-height:40px}
+ .relic-row button{min-height:42px}
+}
+@media(max-height:535px) and (min-aspect-ratio:11/10){
+ .treasure-gallery .learning-wrap{gap:1.6vh}
+ .relic-row button{display:flex;align-items:center;gap:.36em;justify-content:center;padding:.3em .16em;min-height:38px;border-radius:12px}
+ .relic-row span{font-size:clamp(11px,1.63vw,15px)}
+ .relic-row button>.icon{display:none}
+ .relic-row button img{width:min(6vw,9vh);height:min(6vw,9vh)}
+ .gem-panel{grid-template-columns:34% 66%}
+ .relic-book{padding:0 4% 0 0;gap:1.05vh}
+ .relic-book>small{display:none}
+ .relic-book h3{font-size:clamp(21px,6.38vh,31px)}
+ .relic-book .dye{font-size:12px}
+ .case-line{gap:.35vh;padding:.23em 0 .38em;position:relative}
+ .case-line>div:first-child{position:absolute;top:-2.89em;right:0}
+ .case-line small{display:none}
+ .case-line p{font-size:clamp(14px,3.91vh,18px)}
+ .wear-toggle{min-height:36px;padding:.49em .86em}
+ .wear-gem .gold{height:37px;min-width:128px}
+ .gem-lit{height:min(35vh,27vw)}
+ .shell-row span{height:clamp(23px,7.8vh,32px)}
+ .edu-keepsake .shell-row{gap:.56em}
+ .show-jewels{padding:.15em .42em}
+ .trophy-aisle{min-height:35px}
+}
+@media(prefers-reduced-motion:reduce){
+ .new-gift:before,.gem-lit:before{animation:none}
+}
+body.steady :is(.new-gift,.gem-lit):before{animation:none}
+.relic-row span{white-space:nowrap}
+.case-line p,.relic-book .dye{text-wrap:balance}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-aspect-ratio:9/10),(max-height:535px) and (min-aspect-ratio:11/10){
+ .relic-row button img{min-width:0;flex:0 1 auto}
+ .relic-row button{min-width:0}
+ .relic-row button:last-child{padding-inline:.12em;gap:.08em}
+}
+@media(max-height:535px) and (min-aspect-ratio:11/10){
+ .relic-row button img{max-width:34%}
+}
+
+/* A collected item has two actions. Neither label can collapse into a
+   vertical word when the viewport narrows to a small touch device. */
+.wear-gem>.wear-toggle{white-space:nowrap;justify-content:center;flex-shrink:0}
+@media(max-width:380px) and (max-aspect-ratio:1){
+ .wear-gem{gap:8px}
+ .wear-toggle{padding:0 .78em;min-height:42px}
+ .wear-toggle>.icon{display:none}
+ .wear-gem>.gold.passage{font-size:17px;min-width:0;width:50%;padding:0 .76em}
+ .wear-gem>.gold.passage span{justify-content:center;gap:.4em}
+}

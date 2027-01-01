@@ -1,0 +1,190 @@
+.swimmer,.markers>div,.floating>b,.stick,.warnings>div{
+  position:absolute;top:0;left:0;pointer-events:none;will-change:transform
+}
+#hud .swimmer,.markers>div{
+  filter:drop-shadow(0 1px 2px #04142eb0);
+  line-height:1;display:grid;place-items:center;
+}
+#hud .swimmer{
+  font-size:clamp(18px,1.92vw,42px);z-index:4;
+  filter:drop-shadow(0 1px 3px #3c241467)
+}
+.markers>div{font-size:clamp(16px,1.57vw,32px);z-index:3}
+.markers .healing{font-size:clamp(16px,1.62vw,33px);filter:drop-shadow(0 0 5px #5affbd91) drop-shadow(0 1px 2px #021a23)}
+.markers .goldFish{font-size:clamp(17px,1.72vw,35px);filter:drop-shadow(0 0 5px #ffbf40c2) drop-shadow(0 1px 1px #48250c)}
+.markers .rare{font-size:clamp(22px,1.92vw,45px);filter:drop-shadow(0 1px 2px #481d62) drop-shadow(0 0 9px #f284ffbd)}
+.markers .prey{font-size:clamp(18px,1.73vw,38px);filter:drop-shadow(0 0 4px #ffca4fbd) drop-shadow(0 1px 1px #3e210a)}
+.markers .warn{font-size:clamp(16px,1.42vw,28px)}
+.markers .banking{
+  width:.85em;height:.85em;
+  position:absolute;top:7%;
+  filter:drop-shadow(0 1px 1px #291202ce)
+}
+.warn.toRight .banking{right:-1em}
+.warn.toLeft .banking{left:-1em;transform:scaleX(-1)}
+.warn.launch,.warn.attack{filter:drop-shadow(0 1px 2px #3b0d19) drop-shadow(0 0 4px #ec4434cc)}
+.warn.attack{font-size:clamp(19px,1.72vw,34px)}
+.warn.attack.dangerKing{font-size:clamp(23px,2.05vw,44px)}
+.pin-count{position:absolute;inset:-23%;height:146%;width:146%}
+.pin-count circle:last-child,.strike-left{stroke-dashoffset:var(--remain,0)}
+.markers .weak{width:var(--ring,78px);height:var(--ring,78px);filter:drop-shadow(0 0 9px #ffc3357d) drop-shadow(0 1px 3px #501e00ad)}
+.strike-clock{width:100%;height:100%}
+.weak.expiring .strike-clock .strike-left{stroke:#ff974b;stroke-width:5}
+.markers .weak.expiring{animation:lastOpening .24s ease-out alternate infinite}
+@keyframes lastOpening{to{filter:drop-shadow(0 1px 2px #3a1600) drop-shadow(0 0 6px #ff7422)}}
+/* Predicted charges. The solid band is exactly as wide as the jaw. The
+   feathered outer edge includes the player's flank. The narrow pearls
+   travel toward the point of impact. */
+.aim{
+  --ink:255 86 62;--bright:255 180 125;
+  --flow:clamp(50px,6.3vw,110px);--stroke:1px;
+  z-index:2;transform-origin:left center;
+  background:linear-gradient(to bottom,rgb(var(--ink)/.26),rgb(var(--ink)/.069) 28%,rgb(var(--ink)/.086) 72%,rgb(var(--ink)/.27));
+  opacity:calc(.61 + var(--ready)*.31);
+  mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/.96) 7%,black 51%,rgb(0 0 0/.89) 85%,transparent)
+}
+.aim.lane,.aim.vent{
+  mask:none;
+  --flow:clamp(70px,9.16vw,204px);
+  --stroke:1.5px;
+}
+.aim:before{
+  content:'';position:absolute;inset:calc(-1 * var(--pad)) 0;
+  background:linear-gradient(180deg,rgb(var(--ink)/.012),rgb(var(--ink)/.177) var(--pad),transparent var(--pad),
+    transparent calc(100% - var(--pad)),rgb(var(--ink)/.179) calc(100% - var(--pad)),rgb(var(--ink)/.012));
+  border-block:1px solid rgb(var(--ink)/.35)
+}
+.aim:after{
+  position:absolute;content:'';inset:0;
+  border-block:var(--stroke) solid rgb(var(--ink)/.87);
+  box-shadow:inset 0 0 .96em rgb(var(--ink)/.15),0 0 .63em rgb(var(--ink)/.16)
+}
+.aim>i{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgb(var(--ink)/.1) 61%,rgb(var(--ink)/.21) 92%,rgb(var(--bright)/.44) 100%);
+  transform-origin:0 50%;transform:scaleX(var(--ready));
+  mask-image:linear-gradient(90deg,black calc(100% - var(--edge)),transparent);
+  border-block:var(--stroke) solid rgb(var(--bright)/.97);
+}
+.aim>span{position:absolute;inset:0;mask-composite:intersect}
+.aim b{
+  position:absolute;display:block;inset:0;
+  background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="94" height="22" viewBox="0 0 94 22"%3E%3Cpath d="M20 1l13 10-13 10 7.5-10z" fill="%23ff8057" opacity=".62"/%3E%3Cpath d="M29 1.8 46 11l-17 9.2L40 11Z" fill="%23ffd2ae"/%3E%3Cpath d="M10 5.5 20.6 11 10 16.5l6.9-5.5Z" fill="%23ff9270" opacity=".42"/%3E%3C/svg%3E');
+  background-size:var(--flow) 55%;background-repeat:repeat-x;background-position:0 50%;opacity:.782;
+  animation:throughCurrent .98s linear infinite
+}
+.aim em{
+  position:absolute;display:block;inset:50% 0 auto;height:1px;
+  background:linear-gradient(90deg,rgb(var(--bright)/.73),rgb(var(--ink)/.327) 50%,transparent)
+}
+.aim.vent{
+  --ink:255 90 30;--bright:255 228 145;
+  mask-image:linear-gradient(90deg,transparent 4%,black 15%,black 87%,transparent)
+}
+.aim.exposed{
+  --ink:255 60 44;--bright:255 221 175;
+  opacity:.974;
+  box-shadow:inset 0 0 17px rgb(var(--ink)/.338),0 0 11px rgb(var(--ink)/.28)
+}
+.aim.exposed:before{border-color:rgb(var(--ink)/.51)}
+.aim.exposed b{animation-duration:.69s;opacity:.97}
+.aim.passing{opacity:.239;mask-image:linear-gradient(90deg,transparent 4%,black 13%,transparent 91%)}
+@keyframes throughCurrent{to{background-position:var(--flow) 50%}}
+
+.floating>b{font:600 clamp(18px,1.56vw,30px) var(--number);color:#fffbde;text-shadow:0 1px 3px #172522,0 1px 8px #00263d;white-space:nowrap}
+.floating .bonus,.floating .recover{font:700 clamp(14px,1.31vw,26px) var(--cjk);color:#ffdc79}
+.floating .recover{color:#90ffdf}
+.ann{
+  --accent:#b1fcf7;position:absolute;left:50%;top:21.45%;z-index:4;
+  transform:translate(-50%,-50%);text-align:center;width:max-content;
+  max-width:94vw;pointer-events:none;filter:drop-shadow(0 2px 7px #0013286b)
+}
+.ann>div{
+  color:#fff;position:relative;display:flex;flex-direction:column;align-items:center;
+  isolation:isolate;text-shadow:0 2px 2px #001931db,0 1px 9px #00142b
+}
+.ann>div:before{
+  content:'';position:absolute;inset:-.76em -5em -1.2em;z-index:-1;
+  background:radial-gradient(ellipse,#02162972,#041d2a40 46%,transparent 72%)
+}
+.ann .banner,.ann .flourish{display:flex;align-items:center;gap:.53em;justify-content:center;line-height:1}
+.ann .horizon{width:2.92em;opacity:.741}
+.ann strong{font-size:1.88em;line-height:1.2;letter-spacing:.068em;color:var(--accent);font-style:italic}
+.ann small{
+  display:flex;align-items:center;justify-content:center;gap:.65em;
+  font:600 .95em/1.42 var(--cjk);margin-top:.36em;letter-spacing:.043em;
+  text-wrap:balance;white-space:normal
+}
+.ann.hurt{--accent:#ffad9f}
+.ann.boss{--accent:#ffceaa}
+.ann.boss strong{font-size:2.49em}
+.ann.fire{--accent:#ffe59e}
+.ann.block strong{font-size:1.49em}
+.ann .unlocked-prey{display:inline-flex;align-items:center;gap:.31em;white-space:nowrap;color:#f1fff9}
+.ann .unlocked-prey img{
+  width:3.75em;height:1.78em;object-fit:contain;
+  filter:drop-shadow(0 2px 2px #000e18b0) drop-shadow(0 0 4px #6ddef453)
+}
+.ann .can-eat{color:#c9eeff}
+.ann.finisher{
+  top:25.85%;--accent:#ffecb3;
+  font-size:1.12em
+}
+.ann.finisher .flourish{font-size:1.43em;gap:.47em;margin-bottom:.27em}
+.ann.finisher .horizon{width:4.13em}
+.ann.finisher .nacre-star{font-size:1.22em;filter:drop-shadow(0 0 8px #ffab49a6)}
+.ann.finisher strong{font-size:2.44em;letter-spacing:.107em;text-shadow:0 1px 15px #926238,0 3px 2px #0a223c}
+.ann.finisher small{font-weight:600;letter-spacing:.18em}
+@media(max-width:600px),(max-height:540px){
+  #hud .ann .horizon{width:2.06em}
+  #hud .ann .unlocked-prey img{width:2.98em;height:1.45em}
+  #hud .ann small{gap:.54em}
+  #hud .ann.finisher{top:27%}
+  #hud .ann.finisher strong{font-size:1.83em}
+}
+.can-eat span+span{display:none}
+#hud .mission.introducing{opacity:0;transition-duration:0s}
+@media(max-width:380px){
+  #hud .ann small{font-size:11.5px;gap:.42em}
+  #hud .ann .can-eat:has(~.unlocked-prey+.unlocked-prey) span:first-child{display:none}
+  #hud .ann .can-eat:has(~.unlocked-prey+.unlocked-prey) span+span{display:inline}
+}
+@media(orientation:landscape) and (max-height:382px){
+  #hud .ann:has(.unlocked-prey){top:26%}
+}
+.stick{transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;border:1px solid #aeffff8a;background:#072b405c;display:grid;place-items:center}
+.stick i{width:39px;height:39px;border:1px solid #acfffc96;background:#95f9ff5c;box-shadow:0 0 12px #86ffff28;border-radius:50%}
+
+.floating>b>span{display:block}
+#hud[data-ending]>.mission,#hud[data-ending]>.markers,#hud[data-ending]>.warnings,
+#hud[data-ending]>.swimmer,#hud[data-ending]>.tip,#hud[data-ending]>.dashSlot,
+#hud[data-ending]>.tools,#hud[data-ending]>.growth,#hud[data-ending]>.stick{
+  opacity:0;transition:opacity .23s;pointer-events:none
+}
+#hud[data-ending]>.leftHUD{opacity:.62;transition:opacity .6s}
+
+
+/* The mission may slide into clear water. Touch controls stay fixed. */
+.mission{translate:var(--dock,0px) 0;transition:translate .26s cubic-bezier(.18,.72,.25,1),opacity .13s;z-index:3}
+.mission.docked{transition-duration:.112s,.074s}
+.mission.shelter{opacity:.24}
+.mission.shelter .bossLife{opacity:.55}
+.leftHUD,.growth,.dashSlot,#hud .tools,.tip,.ann>div{transition:opacity .145s ease-out}
+.leftHUD.inWay,.growth.inWay,.ann.inWay>div,.tip.inWay{opacity:.23}
+#hud .tools.inWay,.dashSlot.inWay{opacity:.43}
+.ann.finisher>div{opacity:1}
+
+.ann.relic strong{color:#f1d7ff} .swimming #sea{cursor:crosshair}
+
+.markers>div[data-led]:before{
+  position:absolute;content:'';top:50%;left:50%;height:1.5px;z-index:-1;
+  background:linear-gradient(to right,transparent .414em,#fff2be .57em,#ffcf6b 86%,transparent);
+  box-shadow:0 1px 3px #01162742;width:var(--pin-span);
+  transform:rotate(var(--pin-axis));transform-origin:0 50%;
+}
+.markers>div.warn[data-led]:before{
+  background:linear-gradient(to right,transparent .371em,#ffd4ad .58em,#ff6943 91%,transparent)
+}
+.stick{transition:opacity .14s ease}
+.stick.transparent{opacity:.37}
+.stick.transparent i{background-color:#8ddff21c}

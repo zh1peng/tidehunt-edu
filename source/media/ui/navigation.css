@@ -1,0 +1,174 @@
+/* The chart is drawn in the actual sea. Leave its animals visible. */
+.pilot-map,.pilot-map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pilot-map polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pilot-map .grid-line{stroke:#d5feffb5;stroke-width:1.6;stroke-dasharray:1.6 6.8}
+.sail-wake{stroke:#ffc466;stroke-width:3;filter:drop-shadow(0 0 6px #ffb634)}
+.illuminated .sail-wake{stroke:#fff0b0;stroke-width:4}
+.pilot-map .model-way{stroke:#70ffec;stroke-width:3.7;stroke-dasharray:5 5}
+.sail-arrow{
+  position:absolute;translate:-50% -50%;width:clamp(11px,2.2vmin,23px);aspect-ratio:1;
+  background:#ffeab1;clip-path:polygon(0 0,100% 50%,0 100%,25% 50%)
+}
+.sail-arrow.outward{background:#8afff1;scale:1.25}
+#hud .buoy-seamap{
+  --size:min(23.5vw,13.9vh,142px);width:var(--size);height:var(--size);
+  min-height:44px;min-width:68px;border-radius:26%;overflow:visible;
+  --coast:#b0f6ffbd;--fill:#01243deb;--label-ink:#f1feff
+}
+.buoy-seamap .chart-disc{
+  position:absolute;inset:7% 2% 12%;border-radius:50%;border:1px solid var(--coast);
+  background:radial-gradient(ellipse,transparent 41%,#0b768833 68%,#bcfbff3d);
+  box-shadow:inset 0 0 .42em #c0f9ff4d,0 0 .75em #0230465c
+}
+.buoy-seamap .chart-photo{
+  position:absolute;width:91%;height:93%;object-fit:contain;inset:-1% 4.5% auto;filter:drop-shadow(0 1px 6px #004560a1)
+}
+.buoy-seamap .chart-name{
+  position:absolute;top:75%;left:50%;translate:-50% -5%;
+  white-space:nowrap;font:600 clamp(15px,min(4.63vw,2.62vh),29px)/1.24 var(--cjk);letter-spacing:.02em;
+  border-radius:1.3em;background:var(--fill);color:var(--label-ink);padding:.105em .53em .15em;
+  border:1px solid var(--coast);text-shadow:none;box-shadow:0 .12em .36em #0021394f
+}
+.pilot-word{display:inline-block;white-space:nowrap}
+#hud .buoy.buoy-seamap.filled{opacity:.72}
+#hud .buoy.buoy-seamap.filled:is(.reached,.aboard){opacity:1}
+#hud .buoy-seamap.reached{--coast:#ffe2a9;--label-ink:#ffe2a9}
+#hud .buoy-seamap.aboard{--coast:#ffe19a;--fill:#ffdc85;--label-ink:#302407}
+#hud .buoy-seamap.aboard .chart-disc{
+  border-width:2px;box-shadow:0 0 1.1em #ffb73563,inset 0 0 .6em #ffe29b47
+}
+.pilot-flag{position:absolute;left:-5%;top:-8%;border-radius:50%;display:grid;place-items:center;
+  height:1.68em;min-width:1.68em;font:700 clamp(14px,2.2vmin,21px)/1 var(--cjk);
+  background:#053659;color:#ffdf91;text-shadow:none;border:1px solid currentColor;box-shadow:0 .15em .6em #01203560}
+.aboard .pilot-flag{background:#ffdc85;color:#133c53}
+.pilot-flag .icon{width:1.12em;height:1.12em;fill:currentColor}
+#hud .buoy-seamap:is(.locked,.beacon){--coast:#f7ffff;--fill:#bafff7;--label-ink:#03283e}
+#hud .buoy-seamap:is(.locked,.beacon) .chart-disc,.buoy-seamap :is(.lead-in,.lead-out){
+  border-color:#8afff0;border-width:2px;box-shadow:0 0 1em #3cffeaae,inset 0 0 .75em #25f5da66
+}
+#hud .buoy-seamap.beacon .chart-name{box-shadow:0 0 1em #46ffea;outline:2px solid #f3ffff}
+#hud .buoy-seamap.glanced:not(.beacon){--coast:#ffb471;--label-ink:#ffe1a3}
+#hud .buoy-seamap.glanced .chart-disc{border-width:2px}
+.pilot-rose{
+  position:absolute;left:9.33%;top:43%;translate:-50% -50%;width:min(8.3vw,10.8vh);aspect-ratio:1;
+  font-weight:600;color:#ffeab1;text-shadow:0 1px 5px #002138;pointer-events:auto;cursor:help
+}
+.pilot-rose svg{width:100%;height:100%}
+.pilot-rose b,.pilot-rose i{position:absolute;translate:-50% -50%;font-style:normal;font-size:1.02em}
+.pilot-rose b{left:50%;top:-18%}
+.pilot-rose i{color:#eeffff}
+.pilot-rose i:first-of-type{top:50%;left:122%}
+.pilot-rose i:nth-of-type(2){top:119%;left:50%}
+.pilot-rose i:last-of-type{top:50%;left:-22%}
+.pilot-rose:disabled{pointer-events:none}
+@media(max-aspect-ratio:3/2){.pilot-rose{left:8.55%;width:7.2vw}}
+@media(max-aspect-ratio:11/10){.pilot-rose{left:7.65%;top:44.9%;font-size:.86em;width:7.1vw}}
+@media(max-height:430px){
+  #hud .buoy-seamap{--size:13.5vh;min-width:60px}
+  .buoy-seamap .chart-name{top:72%;font-size:14px;padding:.03em .47em .07em}
+  .pilot-flag{top:-5%;left:-9%;height:1.45em;min-width:1.45em;font-size:13px}
+  .pilot-rose{font-size:14px;width:min(6.4vw,10.4vh);left:8.32%}
+}
+@media(min-aspect-ratio:5/2){.pilot-rose{left:22%}}
+
+
+/* The west side of the middle-left ring borders the compass rose.
+   A badge here must not obscure the south spoke of the guided compass. */
+@media(max-aspect-ratio:3/2){
+  .buoy-seamap[data-do="buoy:3"] .pilot-flag{left:auto;right:-4%}
+}
+
+
+/* Compare two planned deliveries, then watch the selected school gather. */
+.fleet-orders{display:inline-grid;gap:.18em;text-align:left;color:#f2fdff;font-size:1em}
+.fleet-orders .team-row{display:grid;grid-template-columns:max-content minmax(5.5em,1fr) minmax(5.5em,1fr);
+  column-gap:.47em;align-items:center;padding:.095em .33em;border-radius:.53em;border:1px solid #b1f5ff29;background:#022744ad}
+.team-row b{font-size:.91em;padding:.09em .46em;border-radius:.47em;color:#092d46;background:#92e9ff}
+.team-row.team-1 b{background:#ffae91;color:#4a190d}
+.team-row.current{outline:2px solid #f8d07f}
+.team-row.aside{opacity:.62}
+.is-term .lesson-voice:has(.fleet-orders){padding-block:.41em}
+.is-term .lesson-voice .fleet-proof{color:#b2ffea;font-size:.94em;white-space:nowrap}
+.is-term .lesson-voice .fleet-operation{letter-spacing:.052em;margin-right:-.6em}
+#hud .buoy-fleet{height:40vh;--glow:#9debf6ce;
+  border:1.5px solid var(--glow);border-radius:12% / 17%;
+  background:linear-gradient(#00264530,#00477109 48%,#0033592b);
+  box-shadow:0 .2em .71em #001d3c50,inset 0 0 2em #65deff18}
+#hud .buoy-fleet:not(:disabled) .fleet-glass{pointer-events:auto;cursor:pointer}
+#hud .buoy-fleet .fleet-glass{
+  font:600 clamp(15px,2.87vmin,30px)/1.25 var(--cjk);color:#f2ffff;
+  display:flex;position:absolute;top:-2%;left:50%;translate:-50% -50%;
+  padding:.28em .98em;align-items:center;width:max-content;white-space:nowrap;
+  border-radius:1.4em;border:1px solid var(--glow);background:linear-gradient(158deg,#065874,#08284a);
+  box-shadow:0 .14em .56em #02223481,inset 0 .12em .21em #7fffff23
+}
+.fleet-glass i{height:.94em;width:1px;background:#acf2ff7a;margin:0 .72em}
+.fleet-glass b{color:#ffe18f;font-weight:700}
+#hud .buoy-fleet.beacon,#hud .buoy-fleet.locked{--glow:#ffe89b;box-shadow:0 0 1.15em #efcd7057,inset 0 0 1.1em #ffd48536}
+#hud .buoy-fleet.glanced{--glow:#ffae78}
+@media(max-aspect-ratio:24/25){
+  #hud .buoy-fleet{height:20.4vh;border-radius:7% / 18%}
+  .is-term .lesson-voice .fleet-proof{display:block;margin:0}
+  .fleet-orders .team-row{column-gap:.33em;grid-template-columns:max-content minmax(4.8em,1fr) minmax(4.8em,1fr)}
+}
+@media(max-height:430px){
+ .fleet-orders .team-row{min-height:0;font-size:14px;gap:.32em;padding:0 .46em}
+ .fleet-orders{gap:.11em}
+ .is-term .lesson-voice:has(.fleet-orders){padding-block:.28em;max-width:65vw}
+ #hud .buoy-fleet .fleet-glass{font-size:15px}
+}
+
+
+/* A magnified single fish's load. Five pearls and a little breathing
+   room make the string legible, without printing a matching solution. */
+#hud .buoy-fleet .fleet-sample{padding:.25em .68em;min-width:9.6em;justify-content:center;height:1.86em}
+.fleet-sample .icon{width:1.45em;height:1.25em;stroke-width:1.6;color:#adfff9}
+.fleet-sample i{margin:0 .47em}
+.fleet-sample em{display:block;width:.661em;height:.661em;border-radius:50%;
+ background:radial-gradient(circle at 36% 27%,white 0 10%,#fff9da 15%,#ffd189 43%,#a97755 68%,#fff1c4 92%);
+ border:1px solid #fff0c8;box-shadow:0 .06em .24em #052d4e,0 0 .22em #fdbb6a55}
+.fleet-sample em+em{margin-left:.142em}
+.fleet-sample em:nth-of-type(6){margin-left:.45em}
+@media(min-aspect-ratio:24/25) and (max-aspect-ratio:6/5){
+ #hud .buoy-fleet .fleet-sample{font-size:clamp(13px,3.53vw,25px)}
+}
+
+
+/* The solved quantity is counted on the actual formation. Use a separate
+   magnifier only for an individual load, where pearls may be 4px across. */
+.fleet-demo{position:absolute;inset:0;pointer-events:none}
+.fleet-count{position:absolute;left:50%;top:71.8%;translate:-50% -50%;display:flex;gap:.65em;
+ align-items:center;justify-content:center;padding:.42em 1.13em;white-space:nowrap;
+ font:600 clamp(16px,2.61vmin,30px)/1.38 var(--cjk);color:#ffecb0;
+ background:linear-gradient(155deg,#035868ed,#063454ef);border:1px solid #72d2dbcc;
+ border-radius:1.5em;box-shadow:0 .2em .64em #01182d66,inset 0 .1em .2em #83fff627}
+.fleet-count .icon{width:1.66em;fill:#0d7d99;color:#c3fffb}
+.fleet-count span{display:flex;gap:.14em}
+.fleet-count i{width:.76em;height:.76em;display:inline-block;border-radius:50%;
+ background:#061e39;box-shadow:inset 0 0 0 1px #b9fcff63}
+.fleet-count i:nth-child(6){margin-left:.31em}
+.fleet-count i.on{background:radial-gradient(circle at 33% 28%,white 0 11%,#ffedc9 19%,#ffd382 44%,#a76f44 66%,#fff6ca 90%);
+ box-shadow:0 0 .49em #ffcd7294,inset 0 0 0 1px #fff2b0}
+.fleet-demo>i{display:none;position:absolute;place-items:center;translate:-50% -50%;
+ height:1.38em;min-width:1.38em;border-radius:50%;background:linear-gradient(145deg,#ffeca4,#ffa247);
+ color:#1d333d;font:750 clamp(13px,2.69vmin,30px)/1 var(--number);border:1px solid #fffacc;
+ box-shadow:0 .12em .25em #062d4a91}
+.fleet-demo>i.on{display:grid}
+@media(max-width:365px){
+ .fleet-count{font-size:15px;gap:.47em;padding:.43em .91em}
+ .voyage-mile:has(.voyage-phase){gap:.57em}
+ .voyage-mile .voyage-phase{font-size:.93em}
+}
+@media(max-height:445px){
+ .fleet-count{top:72.3%;padding-block:.26em;font-size:15px}
+}
+#hud .buoy-fleet:focus-visible{outline-offset:2px;outline-color:#ffde83}
+
+
+.voyage-phase .revisit-name:before{content:' → '}
+@media(max-height:505px) and (min-aspect-ratio:91/100),(min-aspect-ratio:91/100) and (max-width:917px){
+ .is-term .voyage-mile:has(.revisit-name) .tiny-counter{display:none}
+ .voyage-phase:has(.revisit-name){display:grid;justify-items:start;line-height:1.42;font-size:1em}
+ .voyage-phase .revisit-name{white-space:normal;letter-spacing:0;max-width:13.6vw;font-size:.98em}
+ .voyage-phase .revisit-name:before{content:none}
+}

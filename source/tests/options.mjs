@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import {openGame} from './classic.mjs'
+import {SAVE} from '../src/catalog.js'
+const t=await openGame(process.argv[2]||'options',{width:1366,height:768})
+const {state,click,tick,page,press,button,shot,check,close}=t
+const profile=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),SAVE)
+try{
+ await click('settings')
+ const music=page.locator('#music')
+ await music.focus();await press('ArrowRight')
+ assert.equal(await music.inputValue(),'59')
+ await page.locator('#ambient').focus()
+ await press('End')
+ assert.equal((await profile()).ambient,100)
+ await click('opt:difficulty:calm')
+ await click('toggle:motion')
+ await click('opt:quality:high')
+ await page.waitForFunction(()=>JSON.parse(render_game_to_text()).audioReady)
+ const meter=()=>page.evaluate(()=>{
+   const canvas=document.querySelector('.mix-vu')
+   const pixels=canvas.getContext('2d').getImageData(0,0,272,52)
+   let n=0
+   for(let i=3;i<pixels.data.length;i+=4)n+=pixels.data[i]>0
+   return n
+ })
+ await shot('calm',800)
+ const live=await meter()
+ await press('m')
+ await page.waitForTimeout(880)
+ const still=await meter()
+ assert.ok(live>still,`FFT meter did not respond to mute ${live} -> ${still}`)
+ await page.locator('#ambient').focus();await press('ArrowLeft')
+ assert.equal((await state()).muted,false)
+ assert.equal((await profile()).ambient,99)
+ await press('Escape')
+ await click('play')
+ await tick(650)
+ await press('Escape')
+ await click('settings')
+ await shot('paused')
+ await click('defaults')
+ assert.equal((await state()).difficulty,'calm')
+ assert.equal((await profile()).ambient,78)
+ assert.equal((await profile()).motion,true)
+ assert.equal(await button('opt:difficulty:normal').isDisabled(),true)
+ await click('close')
+ await click('home')
+ await click('settings')
+ await click('defaults')
+ await press('Escape')
+ assert.equal((await state()).difficulty,'normal')
+ assert.equal((await state()).quality,'auto')
+ assert.equal((await profile()).music,58)
+ check()
+ console.log('Setting changes saved, mixer responded, protected the active difficulty, restored defaults', {live,still})
+}finally{await close()}

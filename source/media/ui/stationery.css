@@ -1,0 +1,188 @@
+/* The seagrass post office. Addressing and collecting take place on fish.
+   The note uses the same swim targets, with a ruled writing surface. */
+#hud .is-term[data-skill=note] :is(.buoy-path,.buoy-retrieve){
+ --mark:clamp(41px,min(8.05vh,13vw),102px);
+ --label:clamp(17px,min(4.97vw,3.1vh),45px);width:max-content;min-width:var(--mark)
+}
+#hud .is-term[data-skill=note] .token-face{
+ --size:calc(var(--mark)*.83);font-size:var(--label);padding:0 .64em;border-width:1.5px;letter-spacing:.036em
+}
+#hud .is-term[data-skill=note] .label-long .token-face{font-size:calc(var(--label)*.95);padding:0 .49em}
+.is-term[data-skill=note] .lesson-goal{width:100%}
+.is-term[data-skill=note] .lesson-cue{width:100%}
+.mail-reading{display:block;line-height:1.42;text-wrap:pretty;margin:0}
+.mail-reading .whole{white-space:nowrap}
+.mail-tokens{
+ display:flex;justify-content:center;align-items:center;gap:.59em;line-height:1.4;
+ font-size:.88em;padding-top:.32em;letter-spacing:.025em;
+}
+.mail-fragment{display:flex;align-items:center;gap:.31em}
+.mail-fragment>small{font-size:.94em;color:#d3edf5;font-weight:540}
+.mail-fragment>small:empty{display:none}
+.mail-fragment>b{
+ color:#edfcff;display:inline-grid;place-items:center;font-weight:680;
+ padding:.02em .35em;min-width:3.51em;min-height:1.52em;border-radius:.38em;
+ background:#01263b9e;border:1px solid #84cfdd8c;white-space:nowrap
+}
+.mail-fragment>b.fetched,.mail-fragment>b.saved{color:#aeffea;background:#075561;border-color:#7bf1d9a3}
+.mail-fragment>b.waiting{border-color:#f5ffff;box-shadow:0 0 7px #7edde5a1}
+.mail-fragment>b.near{color:#ffe7a7;border-style:dashed}
+.is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{
+ min-width:0;width:clamp(358px,52vw,820px);max-width:95vw;gap:.43em;
+ padding:.57em .7em .68em;border-radius:1.22em;
+ box-shadow:0 .85em 1.65em #00152860,inset 0 .12em .73em #a8faff16;
+ background:linear-gradient(139deg,#06556bdb,#053856ed 64%,#012337db);border-color:#a5fff3a6
+}
+.is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-goal{gap:.49em;min-width:0}
+.is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-cue{width:100%;max-width:none;color:#144154;text-shadow:none;white-space:normal;font-size:1em}
+.is-term:is([data-mail=format],[data-mail=posted]) .lesson-goal>strong{min-height:1.46em;line-height:1.38;text-align:center;width:94%}
+.is-term:is([data-mail=format],[data-mail=posted]) .repeat-voice{
+ position:absolute;right:.25em;top:.15em;min-width:40px;min-height:40px;width:2.22em;height:2.22em
+}
+.mail-paper{
+ --rule:1.54em;
+ position:relative;display:block;box-sizing:border-box;
+ background:
+  repeating-linear-gradient(0deg,#8e60160a 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 78% 40%,#fffdf4,#fbf0d2 80%,#eed6a0);
+ text-align:left;letter-spacing:.035em;font-size:clamp(18px,min(3.02vh,4.8vw),42px);font-weight:540;
+ font-family:'KaiTi','STKaiti','Kaiti SC','FangSong',var(--script);
+ line-height:var(--rule);border-radius:.53em;color:#11384c;
+ padding:.6em 1.11em .67em;text-shadow:none;
+ box-shadow:inset 0 0 0 .13em #fef8e1,inset 0 0 0 .17em #a77c384d,0 2px .82em #00142324;
+ text-wrap:wrap;overflow-wrap:normal
+}
+.mail-paper:before,.mail-paper:after{
+ content:'';display:block;position:absolute;left:1.16em;bottom:1.09em;width:2.52em;height:1.5em;
+ border:1px solid #ac5a2b57;border-radius:100%;transform:rotate(-12deg);pointer-events:none
+}
+.mail-paper:after{left:1.31em;width:2.19em;height:1.16em;bottom:1.23em;border-style:dashed}
+.paper-line{display:block;position:relative;min-height:var(--rule);line-height:var(--rule);font-style:normal}
+.mail-head{text-align:center;letter-spacing:.13em;font-weight:bold}
+.mail-body{text-indent:2.07em;text-align:left;line-break:strict}
+.mail-sign{display:grid;justify-items:center;width:fit-content;min-width:6em;margin:0 0 0 auto}
+.mail-sign .paper-line{text-align:center;min-width:100%}
+.mail-paper.writing{
+ --rule:1.41em;font-size:clamp(16px,2.62vh,36px);padding:.46em 1.08em .58em
+}
+.mail-paper.writing .paper-line{background:linear-gradient(180deg,transparent 95%,#6e989959 96%,#6e989959 100%);font-weight:650}
+.mail-paper.writing .paper-line.undecided{color:#618084}
+.mail-paper.writing .paper-line.waiting{color:#744400;background:#f6d0708e;outline:1px dashed #95671b85;border-radius:.31em}
+.mail-paper.writing .paper-line.saved{background:#0a8b7612;color:#086450}
+.mail-paper.writing .paper-line.near{color:#875311;background:#f7941c29}
+.is-term[data-mail=posted] .lesson-voice{top:14.6%}
+.is-term[data-mail=posted] .test-lamp{padding:0 .98em;background:linear-gradient(#fff1bb,#ffc15e);color:#1d3339}
+@media(min-aspect-ratio:6/5){
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{
+    top:46%;left:24.9%;transform:translate(-50%,-50%);max-width:none;width:42.6vw
+  }
+  .is-term[data-mail=posted] .lesson-voice{width:48.5vw;left:27.7%;top:47.3%}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-goal>strong{min-height:2.18em;display:flex;align-items:center;justify-content:center;padding-right:1.2em}
+  .mail-paper.writing{font-size:clamp(17px,min(3.48vh,2vw),38px);--rule:1.65em;padding:.63em 1.26em}
+  .is-term[data-mail=posted] .mail-paper{font-size:clamp(17px,min(3.51vh,2vw),38px)}
+}
+@media(max-aspect-ratio:1199/1000){
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{top:calc(var(--pad-y) + 55px)}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-goal>strong{min-height:2.11em;line-height:2.11em}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{padding:.43em .64em .59em;width:min(94vw,600px)}
+}
+@media(max-width:530px){
+ .is-term[data-skill=note] .mail-tokens{font-size:clamp(15px,4.15vw,19px);gap:.42em}
+ .mail-fragment{gap:.23em}
+ .mail-fragment>b{padding:.01em .26em;min-width:3.18em}
+ .is-term[data-skill=note] .mail-reading{line-height:1.39;letter-spacing:.02em}
+ .is-term[data-skill=note] .mail-paper{padding-inline:.83em;font-size:clamp(17px,4.7vw,22px)}
+ .is-term[data-mail=format] .mail-paper.writing{--rule:1.38em;font-size:clamp(16px,4.3vw,22px)}
+}
+@media(orientation:portrait) and (max-height:640px){
+ #hud .is-term[data-skill=note] :is(.buoy-path,.buoy-retrieve){--mark:39px;--label:clamp(16px,4.36vw,20px)}
+ .is-term[data-skill=note] .lesson-voice{gap:.39em}
+ .is-term[data-skill=note] .mail-reading{line-height:1.28;font-size:15px;letter-spacing:.008em}
+ .is-term[data-skill=note] .mail-tokens{font-size:14px;padding-top:.21em;gap:.4em}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{top:calc(var(--pad-y) + 47px);padding:.14em .41em .46em}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-goal{gap:.15em}
+ .is-term[data-mail=format] .mail-paper.writing{--rule:1.25em;padding-block:.3em .35em}
+ .is-term[data-mail=posted] .mail-paper{--rule:1.45em}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .repeat-voice{right:.2em;top:-.11em;width:39px;height:39px;min-width:39px;min-height:39px}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-goal>strong{line-height:2.34em;height:2.34em}
+}
+@media(orientation:landscape) and (max-height:480px){
+  #hud .is-term[data-skill=note] :is(.buoy-path,.buoy-retrieve){--mark:clamp(34px,9.31vh,44px);--label:clamp(16px,4.65vh,21px)}
+  .is-term[data-skill=note] .mail-tokens{font-size:14px;gap:.61em;padding-top:.15em}
+  .is-term[data-skill=note] .mail-reading{font-size:15px;line-height:1.28}
+  .is-term[data-skill=note] .lesson-voice{gap:.48em}
+  #hud .is-term[data-skill=note] .token-face{--size:calc(var(--mark)*.87);padding:0 .52em}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{
+     width:44.48vw;left:24.56%;padding:.2em .49em .55em;top:45%;border-radius:1em
+  }
+  .is-term[data-mail=posted] .lesson-voice{width:51.46vw;left:28.4%}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-goal{gap:.18em}
+  .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .lesson-goal>strong{min-height:2.33em;font-size:14px;padding-right:1.76em}
+  .is-term:is([data-mail=format],[data-mail=posted]) .repeat-voice{right:.16em;top:.07em;width:37px;height:37px;min-width:37px;min-height:37px}
+  .is-term[data-mail=posted] .mail-paper{font-size:clamp(16px,4.42vh,21px);--rule:1.42em}
+  .is-term[data-mail=format] .mail-paper.writing{font-size:clamp(16px,4.33vh,20px);--rule:1.42em;padding:.36em .8em .43em}
+}
+@media(orientation:landscape) and (max-height:350px){
+ .is-term[data-mail=format] .lesson-voice{top:46.95%}
+ .is-term[data-mail=format] .mail-paper.writing{--rule:1.29em}
+ .is-term[data-mail=posted] .mail-paper{--rule:1.31em;padding:.41em .72em}
+ .is-term[data-mail=format] .lesson-voice .lap-number{display:none}
+ .is-term[data-skill=note] .mail-reading{font-size:14px;line-height:1.26}
+}
+
+
+/* Red ink, separate from the handwriting and deliberately outside its five lines. */
+.mail-paper .post-mark{
+ position:absolute;pointer-events:none;bottom:1.09em;left:1.16em;display:grid;place-items:center;
+ width:2.52em;height:1.5em;transform:rotate(-12deg);color:#a84628aa
+}
+.mail-paper .post-mark .icon{height:1.42em;width:1.42em;stroke-width:1.62}
+.mail-paper.writing .post-mark{opacity:.61}
+#hud .is-term[data-mail=format] .buoy .token-face:has(.half-day){
+ flex-direction:column;line-height:1.03;gap:.08em;min-height:max(var(--size),2.11em);
+ padding:0 .64em;border-radius:1.1em
+}
+#hud .is-term[data-mail=format] .half-day{
+ font-size:max(13px,.82em);line-height:1;font-weight:640;letter-spacing:.1em
+}
+
+
+/* Consume a second tap on the same piece. Falling through to the water
+   would cancel the first swim or steer toward an unrelated nearby fish. */
+#hud .is-term[data-skill=note] .buoy:disabled{pointer-events:auto;cursor:default}
+
+
+/* Keep the five targets still while text fills the sheet. There is room
+   for two lines of handwriting before the child collects the body. */
+@media(orientation:portrait) and (max-width:530px){
+ .is-term[data-mail=format] .mail-paper.writing .mail-body{min-height:calc(2 * var(--rule))}
+}
+@media(orientation:portrait) and (max-height:530px){
+ #hud .is-term[data-mail=format] :is(.buoy-path,.buoy-retrieve){--mark:35px}
+ .is-term[data-mail=format] .mail-paper.writing{padding-block:.19em .23em}
+}
+
+
+@media(max-aspect-ratio:1199/1000) and (min-height:641px){
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{top:calc(var(--pad-y) + max(55px,3.24em))}
+}
+/* On very short portrait screens, bring the step label and replay
+   into the top bar, next to Pause. Keep the full note and fish legible. */
+@media(orientation:portrait) and (max-height:464px){
+ .is-term:is([data-mail=format],[data-mail=posted]) .voyage-mile{display:none}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice{
+   top:calc(var(--pad-y) + 45px);padding:.2em .27em .24em;overflow:visible
+ }
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-goal{position:static}
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-goal>strong{
+   position:absolute;top:-46px;left:42px;width:calc(100% - 91px);height:42px;
+   padding:0;font-size:14px;line-height:42px;text-shadow:0 2px 4px #002c45
+ }
+ .is-term:is([data-mail=format],[data-mail=posted]) .lesson-voice .repeat-voice{
+   left:0;right:auto;top:-46px;min-width:40px;min-height:40px
+ }
+ #hud .is-term[data-mail=format] :is(.buoy-path,.buoy-retrieve){--mark:33px}
+ .is-term[data-mail=format] .mail-paper.writing{--rule:1.18em;font-size:16px}
+ .is-term[data-mail=format] .help-bar{bottom:calc(var(--pad-b) + 59px);padding-block:.31em}
+}
+

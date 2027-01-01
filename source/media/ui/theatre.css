@@ -1,0 +1,142 @@
+/* The stage stays in the water. The actors, their props and the species
+   label use a single projection, including on narrow landscape phones. */
+.learn-water[data-activity=cast]{
+  --singer:min(23.4vw,19.2vh,226px);
+  --stage-ink:#ffedbd
+}
+#hud .buoy-cast{
+  height:calc(var(--singer)*1.51);border-radius:37%;
+  display:flex;justify-content:center;align-items:center;z-index:3;
+  color:white;pointer-events:auto;--halo:#35eaff33
+}
+#hud .buoy-cast:before{
+  content:'';position:absolute;left:8%;top:25%;width:84%;height:57%;
+  background:radial-gradient(ellipse closest-side,var(--halo),transparent);
+  z-index:-1;opacity:.72;pointer-events:none
+}
+#hud .buoy-cast:is(.beacon,.locked,.solo,.drop-ready){--glow:#ffdf82;--halo:#ffe17b88}
+#hud .buoy-cast .actor-name{
+  display:flex;align-items:center;justify-content:center;gap:.32em;
+  position:absolute;left:50%;top:calc(50% + var(--singer)*.375);
+  translate:-50% 0;width:max-content;padding:.29em .71em;
+  pointer-events:auto;line-height:1.25;font-weight:650;
+  font-size:clamp(17px,2.84vmin,32px);font-family:var(--script);
+  color:#fbffff;text-shadow:0 2px 5px #00375e;
+  letter-spacing:.027em;border:1.5px solid var(--glow);border-radius:2em;
+  background:linear-gradient(145deg,#0a5d74f7,#03304cef 66%,#08304deb);
+  box-shadow:0 .18em .5em #00172a99,inset 0 1px 5px #7fffff4d
+}
+#hud .buoy-cast:disabled .actor-name{pointer-events:none}
+#hud .buoy-cast.has-role .actor-name{color:#c5f2ed}
+#hud .buoy-cast i[class^=prop-]{
+  font-size:.82em;min-width:1.58em;line-height:1.52;
+  font-family:var(--cjk);text-shadow:none;margin-right:-.32em;
+  color:#562915;background:#ffe5ab;border:1px solid #ffffca;border-radius:50%
+}
+#hud .buoy-cast i.prop-red,#hud .buoy-cast i.prop-rose{background:#ffd3bd;border-color:#fff5d9}
+#hud .buoy-cast .act-order,#hud .buoy-cast .target-order{
+  position:absolute;top:27%;left:15%;border-radius:50%;
+  width:1.55em;height:1.55em;display:grid;place-items:center;
+  translate:-50% -50%;transform:none;
+  background:radial-gradient(circle at 42% 28%,#fffece,#f8be60 74%);
+  border:1.3px solid #fff3c6;text-shadow:0 1px 2px #fff8;
+  color:#3b291b;font:750 clamp(16px,2.84vmin,29px)/1 var(--number);
+  box-shadow:0 .17em .45em #00234375;pointer-events:none
+}
+#hud .buoy-cast .target-order{background:#0a4357ef;color:#fff6bc}
+#hud .buoy-cast .fixed-role{border-color:#9cffe1;background:linear-gradient(150deg,#127568,#044057)}
+#hud .buoy-cast:is(.beacon,.locked,.solo,.drop-ready) .actor-name{
+  color:#fff6c6;background:linear-gradient(145deg,#916137,#593c2c);
+  box-shadow:0 0 .96em #ffd77666,inset 0 .09em .2em #ffdead38
+}
+.is-term[data-activity=cast] .lesson-voice .stage-note{display:block;text-wrap:balance;color:var(--stage-ink);max-width:23em}
+.is-term[data-activity=cast] .lesson-voice .stage-note mark{color:white;background:linear-gradient(transparent 87%,#ffd775 87%);padding:0}
+.is-term[data-activity=cast] .lesson-voice.success .play-line{color:#dcfaf7;white-space:nowrap}
+.is-term[data-activity=cast] .lesson-voice.success .play-line.solo{color:#ffd77e;text-shadow:0 .14em .63em #fff58480}
+@media(max-width:470px){
+ #hud .buoy-cast .actor-name{font-size:clamp(15px,4.5vw,20px);padding:.38em .51em;gap:.18em}
+ #hud .buoy-cast i[class^=prop-]{margin-right:-.16em;font-size:.89em}
+ #hud .buoy-cast .act-order,#hud .buoy-cast .target-order{left:13%;top:23%}
+ .is-term[data-activity=cast] .lesson-voice .stage-note{font-size:1.035em;line-height:1.44}
+}
+@media(max-height:466px){
+ #hud .buoy-cast .actor-name{font-size:clamp(15px,4.3vh,19px);padding:.27em .57em}
+ .is-term[data-activity=cast] .lesson-voice .stage-note{font-size:1em;line-height:1.32}
+}
+@media(max-height:379px){
+ #hud .buoy-cast .actor-name{font-size:15px;top:calc(50% + var(--singer)*.332)}
+ #hud .buoy-cast .act-order,#hud .buoy-cast .target-order{left:18%}
+}
+
+
+#hud .learn-water .buoy-cast.filled:disabled{opacity:1}
+#hud .learn-water .buoy-cast .actor-name i{font-style:normal}
+#hud .learn-water .buoy-cast:not(:disabled) .actor-name{cursor:pointer}
+#hud .learn-water .test-lamp{padding:0 .92em}
+#hud .learn-water .test-lamp[data-do="encore"]{color:#fff8cf}
+[data-activity=cast] .stage-note .whole{white-space:nowrap}
+
+
+#hud .learn-water .tell-story{
+  position:absolute;left:50%;translate:-50% 0;bottom:var(--pad-b);z-index:3;
+  pointer-events:auto;min-height:max(46px,3.2em);border-radius:2.3em;
+  padding:0 1.17em;background:linear-gradient(160deg,#146f7a,#06445d);
+  color:#fbffff;border:1px solid #92faf4;font:650 1.07em/1 var(--cjk);
+  box-shadow:0 2px 14px #00142e55,inset 0 2px 5px #98ffff55
+}
+#hud .learn-water .tell-story[hidden]{display:none}
+@media(max-width:550px){
+ #hud .learn-water.stage-end .test-lamp,#hud .learn-water.stage-end .tell-story,
+ #hud .learn-water.stage-end .learn-actions .linger{
+  font-size:clamp(14px,3.7vw,17px);min-height:46px;height:3.3em;
+  min-width:0;white-space:nowrap;padding-inline:.8em
+ }
+ #hud .learn-water.stage-end .learn-actions .linger .icon{width:1.02em}
+}
+@media(max-width:390px){
+ #hud .learn-water.stage-end .test-lamp .icon,#hud .learn-water.stage-end .learn-actions .linger .icon{display:none}
+ #hud .learn-water.stage-end .test-lamp,#hud .learn-water.stage-end .tell-story,
+ #hud .learn-water.stage-end .learn-actions .linger{width:27vw;padding-inline:.31em}
+}
+
+
+.is-term[data-activity=cast] .talk-self{
+ display:block;margin-top:.3em;white-space:nowrap;
+ font-size:max(13px,.73em);font-weight:520;line-height:1.25;color:#cbf7f4
+}
+
+
+/* During a timeline puzzle the three places take the growth strip's
+   position. All targets, including empty slots, remain non-overlapping. */
+#hud .order-deck{
+ position:absolute;left:var(--pad-x);bottom:var(--pad-b);z-index:5;
+ display:flex;align-items:center;gap:clamp(4px,.65vw,12px);pointer-events:auto
+}
+#hud .order-deck[hidden]{display:none}
+#hud .order-deck button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:clamp(44px,5.32vmin,85px);min-height:max(48px,3.6em);
+ gap:.11em;border-radius:1.15em;
+ font-size:clamp(15px,1.98vmin,27px);font-weight:600;line-height:1.2;
+ background:linear-gradient(162deg,#0d5868ed,#082c46ed);color:#d8ffff;
+ text-shadow:0 2px 3px #01203588;border:1px dashed #a5e6f6ab
+}
+#hud .order-deck b{font:700 1.11em/1 var(--number)}
+#hud .order-deck [data-place=picked]{
+ background:linear-gradient(145deg,#fff0bb,#ffc55c);color:#593109;border:1px solid #fff4b7;
+ box-shadow:inset 0 0 11px #fffa,0 0 .87em #ffda7566;text-shadow:none
+}
+#hud .order-deck [data-place=set],#hud .order-deck [data-place=away]{border-style:solid;background:#13405ae8}
+#hud .order-deck [data-place=away]{opacity:.77}
+#hud .order-deck [data-place=safe]{border:1px solid #75ffe7;background:#086c62e8;color:#ebfff6}
+#hud .order-deck button:hover:not(:disabled){border-color:#d1fff9;box-shadow:0 0 14px #55ffff82}
+@media(max-width:800px) and (min-aspect-ratio:1/1){
+ #hud .learn-water[data-skill=timing] .help-bar{
+  left:53.5%;max-width:min(43vw,calc(100vw - 297px));padding:.52em .55em;gap:.34em;font-size:14px
+ }
+ #hud .learn-water[data-skill=timing] .help-bar>div{display:none}
+}
+@media(max-height:380px){
+ #hud .order-deck button{min-height:46px;font-size:14px}
+}
+

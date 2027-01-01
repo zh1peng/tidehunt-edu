@@ -1,0 +1,193 @@
+/* Story audio is adjacent to the sentence it plays. The on/off setting
+   always has a worded label, even on a 320px phone. */
+.short-read{
+  display:inline-grid;place-items:center;vertical-align:middle;
+  margin:-.44em 0 -.3em .76em;width:2.65em;aspect-ratio:1;border-radius:50%;
+  color:#a6f6f7;font:600 clamp(16px,1.15vw,26px)/1 var(--cjk);
+  background:#1263795c;border:1px solid #abf3ff68
+}
+.short-read .icon{width:1.3em;height:1.3em}
+.short-read:hover{background:#126e88bd;color:white}
+.short-read:active{transform:scale(.97)}
+.learn-chart .go-row h3{line-height:1.43}
+.relic-book h3 .short-read{margin-top:-.75em}
+@media(max-height:535px) and (min-aspect-ratio:11/10){
+ .relic-book h3 .short-read{font-size:14px;width:2.55em;vertical-align:middle;margin:-.38em 0 -.28em .6em}
+}
+@media(max-width:390px) and (max-aspect-ratio:1){
+ .study .learn-chart .charts-right .say-toggle{
+   font-size:13px;font-weight:600;gap:0;min-width:63px;width:auto;
+   padding:.46em .63em;border-radius:22px;letter-spacing:0
+ }
+ .learn-chart .charts-right .say-toggle>.icon{display:none}
+ .learn-chart .exp-caption{gap:.55em}
+ .learn-chart .exp-caption h2{font-size:clamp(21px,6vw,24px)}
+ .charts-right .trophy-aisle{font-size:13px}
+ .relic-book h3 .short-read{font-size:14px}
+ .relic-book .dye{line-height:1.4}
+}
+
+/* Words in use. Keep important controls in stable positions while moving
+   between 2-, 3- and 4-character examples. */
+.example-reader{
+  display:flex;align-items:center;justify-content:center;gap:.55em;
+  color:#e5f6ff;padding:.58em .8em;min-height:2.57em;max-width:100%;
+  background:linear-gradient(135deg,#24667e80,#16516c6b);border-radius:.84em;
+  border:1px solid #8ad9ee40;line-height:1.52;
+  font-size:clamp(17px,min(1.39vw,2.5vh),27px);text-wrap:balance
+}
+.example-reader mark{color:#ffe59a;background:none;font-weight:700;white-space:nowrap}
+.example-reader .icon{color:#a6f6f7;flex-shrink:0}
+.example-reader:hover{background:#1f6587b3;color:white;border-color:#90eff0aa}
+.letter-display .word-reader{position:relative;font-family:var(--cjk)}
+.letter-display .word-reader>.icon{left:105%;margin-left:0}
+.letter-display[data-letters="4"] .word-reader{gap:.16em;font-size:clamp(22px,2.45vw,42px)}
+.letter-display[data-letters="4"] rt{margin-inline:.13em}
+@media(min-aspect-ratio:1/1) and (min-height:581px){
+ .word-album .letter-display{gap:clamp(6px,1.25vh,24px);padding:min(2.1vh,27px) 1.16em}
+ .word-album .letter-paper{gap:.27em}
+ .word-album .letter-paper .writing-paper{width:min(16vw,23.2vh,267px);min-width:110px}
+ .word-album .writing-paper b{font-size:clamp(80px,min(11.6vw,16.6vh),198px)}
+ .word-album .letter-display .gold.small{height:clamp(47px,6.75vh,77px)}
+ .word-album .letter-sound{font-size:clamp(25px,3.97vh,40px)}
+ .word-album .letter-grid button{height:clamp(48px,11.56vh,117px)}
+}
+@media(orientation:portrait) and (max-width:639px),(max-aspect-ratio:749/1000) and (orientation:portrait){
+ .word-album .letter-split{overflow-x:hidden;padding-inline:.18em}
+ .word-album .letter-display{
+   display:grid;align-items:center;justify-items:center;flex-shrink:0;min-height:0;
+   grid-template-columns:37% 63%;grid-template-rows:auto auto auto auto;
+   padding:clamp(10px,2vh,21px) .93em;gap:.51em 0
+ }
+ .word-album .letter-display .letter-paper{display:contents}
+ .word-album .letter-display .writing-paper{
+   position:relative;left:auto;top:auto;grid-column:1;grid-row:1/4;
+   width:94%;min-width:0;max-width:clamp(93px,min(31vw,16.28vh),171px);margin-bottom:.68em
+ }
+ .word-album .letter-display .writing-paper b{font-size:clamp(64px,min(22.3vw,11.6vh),121px)}
+ .word-album .letter-display .writing-paper .icon{position:absolute;left:auto;right:-5px;top:auto;bottom:-8px;
+   padding:.27em;border-radius:50%;background:#0c4159;border:1px solid #9ad7edaa;transform:none;
+   width:1.69em;height:1.69em}
+ .word-album .letter-paper>small,.word-album .letter-sound,.word-album .word-reader{grid-column:2}
+ .word-album .letter-display .word-reader{padding:.09em .12em;font-size:clamp(25px,6.91vw,38px)}
+ .word-album .letter-display .word-reader .icon{position:static;flex:none}
+ .word-album .letter-display[data-letters="4"] .word-reader{gap:.13em;font-size:clamp(21px,5.1vw,30px)}
+ .word-album .letter-display[data-letters="4"] rt{margin-inline:.07em;font-size:.48em}
+ .word-album .letter-display[data-letters="3"] .word-reader{gap:.13em;font-size:clamp(22px,5.51vw,33px)}
+ .word-album .letter-display .example-reader{
+   grid-column:1/-1;grid-row:4;width:100%;min-height:44px;line-height:1.41;
+   font-size:clamp(16px,4.38vw,23px);padding:.43em .76em
+ }
+ .word-album .letter-display .gold.small{grid-column:1/-1;grid-row:5;justify-self:center;width:77%;height:clamp(42px,6vh,65px)}
+}
+@media(max-height:700px) and (orientation:portrait) and (max-width:639px){
+ .word-album .letter-display{gap:.32em 0;padding:.64em .83em .79em}
+ .word-album .letter-display .word-reader{font-size:23px}
+ .word-album .letter-display .writing-paper{width:93%}
+ .word-album .letter-display .word-reader rt{margin-inline:.19em}
+ .word-album .letter-index>small{display:none}
+ .word-album .letter-display .example-reader{padding:.26em .45em;min-height:39px}
+ .word-album .letter-split{gap:6px}
+ .word-album .letter-index{padding:0}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .word-album .letter-split{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+ .word-album .letter-display{display:grid;align-items:center;justify-items:center;column-gap:3px;row-gap:1.09vh;
+   grid-template-columns:36% 64%;grid-template-rows:auto auto auto auto;align-content:center;padding:.49em}
+ .word-album .letter-paper{display:contents}
+ .word-album .letter-paper>small,.word-album .letter-sound,.word-album .word-reader{grid-column:2}
+ .word-album .letter-paper>small{font-size:clamp(12px,3.52vh,16px)}
+ .word-album .letter-sound{font-size:clamp(22px,6.13vh,33px)}
+ .word-album .letter-paper .writing-paper{position:relative;grid-column:1;grid-row:1/4;
+   width:min(89%,28vh);min-width:0;margin-top:-.63em}
+ .word-album .letter-paper .writing-paper b{font-size:clamp(47px,min(9.1vw,20vh),88px)}
+ .word-album .letter-paper .writing-paper .icon{left:auto;top:auto;bottom:-8px;right:-6px;transform:none;
+   padding:.24em;background:#0b4059;border:1px solid #9ad7edaa;width:1.4em;height:1.4em;border-radius:50%}
+ .word-album .letter-display .word-reader{font-size:clamp(19px,6.32vh,31px);padding:.13em;gap:.16em}
+ .word-album .letter-display .word-reader .icon{position:static}
+ .word-album .letter-display .word-reader rt{margin-inline:.1em}
+ .word-album .letter-display[data-letters="4"] .word-reader{font-size:clamp(17px,2.82vw,28px);gap:.07em}
+ .word-album .letter-display[data-letters="4"] .word-reader rt{font-size:clamp(12px,1.77vw,18px);margin-inline:.08em}
+ .word-album .letter-display .example-reader{grid-column:1/-1;grid-row:4;line-height:1.42;
+   font-size:clamp(14px,4.26vh,19px);padding:.39em .6em;min-height:36px}
+ .word-album .letter-display .gold.small{grid-column:1/-1;grid-row:5;height:clamp(37px,7.8vh,52px);min-width:0;width:83%;padding:0 .42em}
+ .word-album .letter-grid button{height:12.3vh;min-height:34px}
+ .word-album .letter-index>small{display:none}
+}
+@media(max-height:380px) and (orientation:landscape){
+  .word-album .letter-grid{gap:4px}
+  .word-album .letter-grid button{height:12.3vh;min-height:33px}
+  .word-album .letter-display .example-reader{font-size:14px;line-height:1.31}
+  .word-album .letter-grid button{font-size:22px}
+  .word-album .letter-paper>small{letter-spacing:.02em}
+}
+
+
+/* The syllable is always directly above its own character slot. */
+.lesson-cue .word-assembly{
+  display:flex;align-items:flex-end;justify-content:center;margin:0;
+  gap:.62em;line-height:1.3;font:600 clamp(21px,min(2.36vw,3.6vh),39px)/1.3 var(--script);
+  white-space:nowrap
+}
+.word-assembly>span{display:grid;gap:.09em;justify-items:center;align-items:center}
+.clue-slots.word-assembly b{font-family:var(--cjk);min-width:1.49em;height:1.49em;border-radius:.3em;font-weight:600}
+.word-assembly b.now{box-shadow:0 0 9px #61f5e72e;border-color:#d4fffb;background:#479fae62}
+.word-assembly b.filled{color:#f9fff6}
+.lesson-voice.success .lesson-cue mark{display:inline;white-space:nowrap}
+@media(max-aspect-ratio:1){
+  .word-assembly[data-sounds="4"]{font-size:clamp(16px,4.73vw,26px);gap:.49em}
+  .word-assembly[data-sounds="3"]{font-size:clamp(18px,5.34vw,28px);gap:.54em}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .word-album .letter-index>.unit-strip{gap:4px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+ .word-album .letter-index>.unit-strip>span{display:none}
+ .word-album .letter-index>.unit-strip>button{min-width:0;min-height:31px;font-size:17px}
+ .lesson-cue .word-assembly{font-size:clamp(17px,4.89vh,24px);gap:.49em}
+ .clue-slots.word-assembly b{min-width:1.4em;height:1.38em}
+ [data-activity="word"] .lesson-voice.multi {padding:.34em .87em}
+ [data-activity="word"] .lesson-voice.multi strong{font-size:1em}
+ .learn-chart .go-row>div{position:relative;padding-left:52px}
+ .learn-chart .go-row h3{position:absolute;display:block;top:50%;left:0;margin:0;font-size:0;transform:translateY(-50%)}
+ .learn-chart .go-row h3 .short-read{margin:0;font-size:15px}
+}
+@media(min-width:640px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+  .word-album .letter-grid button{height:min(8.58vh,9vw);min-height:39px}
+  .word-album .letter-grid{gap:min(8px,.86vh)}
+  .word-album .letter-split{overflow:visible}
+}
+@media(max-height:705px) and (orientation:portrait){
+  .word-album .exp-caption small{display:none}
+}
+.example-reader span{text-wrap:pretty}
+
+
+/* Short trajectories connect a physical catch with the receiving slot.
+   They never capture taps, nor become an extra countable bead. */
+.caught-letter,.pearl-carrier{
+  position:absolute;pointer-events:none;translate:-50% -50%;
+  display:flex;align-items:center;justify-content:center;z-index:6;will-change:left,top
+}
+.caught-letter{
+  font:700 calc(var(--label)*.88)/1.1 var(--cjk);
+  padding:0 .35em;min-width:1.68em;height:1.68em;color:#56350b;border-radius:1.34em;
+  border:1.7px solid #fffbd6;
+  background:radial-gradient(ellipse at 39% 17%,#fffdd1,#ffdc86 57%,#fea550 91%);
+  box-shadow:0 2px 9px #024a669e,0 0 .58em #ffd379bd,inset 0 1px 5px #ffffeb;
+  text-shadow:0 1px 1px #fff3b0;z-index:8
+}
+.caught-letter.latin{font-family:var(--script)}
+.pearl-carrier{gap:.14em;filter:drop-shadow(0 1px 3px #011729a8)}
+.pearl-carrier i{
+  width:.97em;aspect-ratio:1;border-radius:50%;border:1px solid #fff4cd;
+  box-shadow:0 0 .62em #ffeb8aa1;
+  background:radial-gradient(circle at 32% 23%,#fff 14%,#ffefc0 36%,#f3bf70 67%,#af5e26)
+}
+.pearl-carrier.sealed{
+  padding:.21em .29em;gap:.16em;border:1px solid #fff6b9;border-radius:20em;background:#452708b3
+}
+.pearl-carrier.sealed i{width:.74em}
+.pearl-carrier[hidden]{display:none}
+.learn-water .to-share .bead-row i.in-transit{
+  background:#293f4d6e;border:1px dashed #e9f3ffb7;box-shadow:none
+}
+

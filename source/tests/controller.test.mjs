@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {Controller,stick,samplePad,spatialNext} from '../src/controller.js'
+const unit=(axes=[0,0,0,0],buttons=[])=>({index:0,mapping:'standard',axes,
+  buttons:Array.from({length:17},(_,i)=>({value:+buttons.includes(i)}))})
+test('stick has a radial dead zone, fine low speed, capped diagonal and clean digital axes',()=>{
+  assert.deepEqual(stick(.091,.124),{x:0,y:0})
+  assert.deepEqual(stick(NaN,-1),{x:0,y:0})
+  assert(stick(.48,0).x>.22&&stick(.48,0).x<.4)
+  const a=stick(1,1)
+  assert(Math.abs(Math.hypot(a.x,a.y)-1)<1e-9)
+  const b=samplePad(unit([-.75,0,0,0],[15]))
+  assert.equal(b.x,1);assert.equal(b.nav,'right')
+  assert(!samplePad(unit()).active)
+})
+test('gamepad filters idle devices, debounces buttons, repeats direction but not confirm, waits after blur',()=>{
+  const pad=new Controller()
+  assert.equal(pad.read([{...unit([1,0]),mapping:''}],0),null)
+  assert.equal(pad.read([unit()],100),null)
+  const first=unit([0,1,0,0],[0,9])
+  const a=pad.read([first],220)
+  assert(a.pressed(0)&&a.pressed(9))
+  assert.equal(a.move,'down')
+  const b=pad.read([first],545)
+  assert(!b.pressed(0)&&!b.pressed(9)&&!b.move)
+  assert(pad.read([first],602).repeat)
+  pad.stopScroll()
+  assert(!pad.read([first],2240).move)
+  pad.sleep()
+  assert.equal(pad.read([first],2500),null)
+  assert.equal(pad.read([unit()],2540),null)
+  assert.equal(pad.read([first],2580).move,'down')
+  assert(pad.read([],3000).lost)
+  assert.equal(pad.read([],3100),null)
+})
+test('spatial navigation prefers the same row and accepts distant tools',()=>{
+  const list=[[55,350],[170,350],[69,610],[880,52]].map(([x,y])=>({x,y,w:87,h:45}))
+  assert.equal(spatialNext(list,0,'right'),1)
+  assert.equal(spatialNext(list,1,'left'),0)
+  assert.equal(spatialNext(list,1,'up'),3)
+  assert.equal(spatialNext(list,1,'down'),2)
+  assert.equal(spatialNext(list,2,'down'),2)
+})

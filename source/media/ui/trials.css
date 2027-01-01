@@ -1,0 +1,173 @@
+/* The timed trials share the chart and ledger, with a separate medal case. */
+#home .choices{gap:1.05vw;white-space:nowrap}
+#home .choices .link{padding-inline:.08em;min-height:44px}
+#home .choices .link[data-do=trials] .icon{color:#fff3c8}
+@media(max-width:1010px),(max-aspect-ratio:10999/10000),(max-height:525px){
+  #home .choices{gap:min(3.52vw,2.1vh)}
+  #home .choices .link>span span{display:none}
+  #home .choices .link{min-width:65px;gap:.43em;justify-content:center}
+}
+@media(max-width:434px){
+ #home .choices{gap:3.81vw}
+ #home .choices .link{font-size:15px}
+}
+@media(max-height:432px){
+ #home .choices{gap:1vw}
+ #home .choices .link{min-height:38px}
+}
+@media(max-width:620px) and (max-height:369px){
+ #home .choices{margin-top:1.7vh}
+}
+.trials{grid-template-rows:auto minmax(0,1fr) auto}
+.medal{width:1.73em;height:1.73em;display:block;flex:none;filter:drop-shadow(0 .12em .17em #021220c9)}
+.trials .province .medal{position:absolute;right:.53em;top:.43em}
+.trials .province .personal{font:600 .84em/1.09 var(--cap);letter-spacing:.06em;color:#e2f1ff}
+.trials .province.chosen .personal{color:#ffdfa6}
+.course-main{display:grid;gap:1.28vw;grid-template-columns:minmax(0,.941fr) minmax(0,1fr);align-items:center;min-height:0}
+.course-paper{align-self:center;font-size:var(--read);position:relative;z-index:2}
+.course-paper .chart-label{color:var(--sea)}
+.course-paper .calligraphy{margin:.16em 0 .3em;font-size:clamp(33px,calc(3.57 * var(--mass)),83px)}
+.course-paper p{margin:1.13em 0 1.34em;width:min(27em,96%);line-height:1.72;font-weight:500;letter-spacing:.033em;text-wrap:pretty}
+.trial-meta,.standards,.standard,.race-best,.personal-run{display:flex;align-items:center}
+.trial-meta{font-size:.89em;gap:.66em;font-weight:600;color:var(--sea);letter-spacing:.088em;white-space:nowrap}
+.trial-meta .icon{width:1.11em}
+.trial-meta i{display:block;width:3px;height:3px;background:currentColor;transform:rotate(45deg)}
+.standards{gap:1.46em;line-height:1.33}
+.standard{gap:.36em;font-size:.94em;white-space:nowrap;letter-spacing:.062em}
+.standard .medal{width:2.17em;height:2.17em}
+.standard span{color:var(--alloy);font-weight:600}
+.standard strong{color:#fff5dc;font:600 1.37em/1 var(--number);letter-spacing:.017em}
+.standard.best .medal{filter:drop-shadow(0 0 .36em color-mix(in srgb,var(--alloy) 56%,transparent))}
+.course-paper .embark{margin-top:min(3.9vh,2.63em)}
+.race-best{gap:.65em;letter-spacing:.13em;font-size:.79em;color:#c4e2e9}
+.race-best .medal{width:3.07em;height:3.07em}
+.race-best .icon{display:none}
+.race-best b{display:block;color:#fff5cf;font:600 1.43em/1.05 var(--number);letter-spacing:.048em;margin-top:.23em}
+.course-window{height:86%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-top:1.2vh;position:relative}
+.course-window .tank{width:100%;height:100%;min-height:0}
+.course-window .species-tag{margin:1vh 0}
+.course-paper .needs{max-width:10em}
+.rest-rule,.personal-run{line-height:1.7}
+.rest-rule{font-size:.91em;margin:.55em 0 1.16em;letter-spacing:.035em;text-wrap:pretty}
+.personal-run{font-size:.92em;margin-top:.72em;color:#c2eee9}
+.dive-record .standards{font-size:1.02em}
+.ranking .points strong span{font:600 .42em var(--cjk);color:#e4f9ff}
+.ranking .tender{display:grid;place-items:center;margin-top:1.54vh}
+.ranking .championship{width:min(14.2vh,10vw);height:min(14.2vh,10vw);filter:drop-shadow(0 0 1.73em color-mix(in srgb,var(--alloy) 39%,transparent)) drop-shadow(.1em .19em .44em #001224)}
+.ranking .trophy-room{position:relative;padding:0}
+.ranking .report-head h2{color:var(--alloy)}
+.ranking.rise .championship{animation:awardReveal .86s cubic-bezier(.23,.73,.2,1) .08s both}
+@keyframes awardReveal{0%{opacity:0;transform:perspective(410px) scale(1.82) rotateY(122deg)}56%{opacity:1;transform:perspective(410px) scale(.94) rotateY(-23deg)}100%{opacity:1;transform:perspective(410px) scale(1) rotateY(0)}}
+.ranking .standards{margin-top:1.5em;gap:1.13em}
+.ranking .last-lesson strong{color:#fff0b7}
+#hud.contract .timepiece.urgent{color:#ffbd8e;filter:drop-shadow(0 0 4px #fd6f5f85)}
+#hud.contract .timepiece.urgent time{color:#ffb78a}
+#hud.contract .gauge>.floor-medal{display:block;position:relative;width:86%;height:86%}
+#hud.contract .score span{color:#ffe1aa}
+#hud.contract .size b{color:#ffecb0}
+#hud.contract .streak em{display:none}
+.prestart{position:absolute;top:0;left:0;width:var(--span);height:var(--span);isolation:isolate;z-index:4;display:grid;place-items:center;
+ border-radius:50%;background:radial-gradient(circle,#063b4e90 0,#01182bd6 49%,#04162b30 68%,transparent 70%);
+ color:#fff6d2;text-shadow:0 2px 14px #00172c,0 1px 5px #00172c;filter:drop-shadow(0 4px 11px #0014268a)}
+.prestart .instrument{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.prestart .charge{stroke-dasharray:100;stroke:url(#ivory);transition:none}
+.prestart b{font:600 calc(.52 * var(--span))/1 var(--number);padding-bottom:.06em}
+@media(max-height:475px){
+ .prestart{background:none;color:#ffedaf}
+ .prestart .instrument {opacity:.48}
+ .prestart .instrument g path{display:none}
+ .prestart b{font-size:calc(.65 * var(--span))}
+}
+@media(min-aspect-ratio:11/10) and (max-height:645px),(min-aspect-ratio:11/10) and (max-width:960px){
+ .trials{--marginX:4.5vw}
+ .trials .course-paper{font-size:clamp(13px,min(1.7vw,2.59vh),16px)}
+ .course-paper .calligraphy{font-size:clamp(25px,calc(3.37 * var(--mass)),49px)}
+ .course-paper p{margin:.74em 0 .86em;line-height:1.52}
+ .course-paper .embark{margin-top:2.78vh}
+ .course-paper .standards{gap:.95em}
+ .course-paper .standard{font-size:.9em}
+ .course-paper .standard .medal{width:1.72em;height:1.72em}
+ .ranking .standards,.dive-record .standards{gap:.94em;font-size:.96em}
+ .trials .province .medal{width:1.53em;height:1.53em;top:.31em;right:.38em}
+ .ranking .tender{margin-top:.88vh}
+ .rest-rule{margin-top:.48em;margin-bottom:.74em}
+}
+@media(min-aspect-ratio:11/10) and (max-height:467px),(min-aspect-ratio:11/10) and (max-width:661px){
+ .trials .chart-label{display:none}
+ .trials{--marginY:2.94vh;--marginX:3.51vw}
+ .course-paper .calligraphy{font-size:clamp(21px,6.69vh,33px);letter-spacing:.12em}
+ .trials .course-paper{font-size:clamp(12px,2.96vh,14px)}
+ .course-paper p{margin:.57em 0 .72em;line-height:1.46;letter-spacing:.012em}
+ .course-paper .standards,.ranking .standards,.dive-record .standards{gap:.94em}
+ .ranking .standards,.dive-record .standards{font-size:.9em;gap:.86em;margin-top:.68em}
+ .standard .medal{width:1.72em;height:1.72em}
+ .trials .embark{margin-top:2.39vh;gap:1em}
+ .rest-rule{font-size:.92em;line-height:1.49;margin-bottom:.57em}
+ .personal-run{margin-top:.33em}
+ .trials .province .personal{display:none}
+ .course-window .species-tag{font-size:12px}
+ .trials .province .medal{width:1.3em;height:1.3em}
+}
+@media(max-aspect-ratio:10999/10000){
+ .trials{--marginX:max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right));--marginY:3vh}
+ .course-main{display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:0}
+ .course-window{grid-row:1/2;height:88%;padding-top:1.5vh}
+ .course-window .species-tag{font-size:clamp(12px,1.6vh,18px);margin:.38vh 0}
+ .course-paper{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;font-size:clamp(13px,min(3.72vw,2.02vh),24px);margin:.7vh 0 3.2vh}
+ .course-paper .chart-label{display:none}
+ .course-paper .calligraphy{grid-column:1/2;max-width:100%;font-size:clamp(23px,min(7.77vw,3.94vh),46px);margin:0;letter-spacing:.113em}
+ .trial-meta{font-size:.87em;gap:.44em;letter-spacing:.025em}
+ .course-paper>p,.course-paper .standards,.course-paper .embark{grid-column:1/-1}
+ .course-paper p{width:100%;margin:.87em 0 .91em;line-height:1.66;letter-spacing:.034em}
+ .course-paper .embark{margin-top:2.27vh;gap:1.36em}
+ .course-paper .standard .medal{width:1.91em;height:1.91em}
+ .trials .province .medal{width:1.43em;height:1.43em;top:.46em;right:.5em}
+ .trials .province .personal{display:none}
+ .ranking .championship{width:min(18vw,9vh);height:min(18vw,9vh)}
+ .ranking .tender{margin-top:.96vh}
+ .ranking .standards,.dive-record .standards{gap:1.33em;margin-top:1em}
+ .ranking .standards{justify-content:center}
+}
+@media(max-aspect-ratio:10999/10000) and (max-height:713px),(max-aspect-ratio:10999/10000) and (max-width:360px){
+ .trials{--marginY:2.5vh}
+ .course-paper{font-size:12.5px;margin:.55vh 0 2.32vh}
+ .course-window .species-tag{display:none}
+ .trial-meta{gap:.31em}
+ .course-paper .calligraphy{font-size:21px}
+ .course-paper p{line-height:1.55;margin:.62em 0}
+ .course-paper .standards,.ranking .standards,.dive-record .standards{gap:1em}
+ .course-paper .embark{margin-top:1.58vh;gap:.93em}
+ .ranking .standards,.dive-record .standards{font-size:.94em;margin-top:.74em}
+ .standard .medal{width:1.76em;height:1.76em}
+ .rest-rule{line-height:1.51}
+ .ranking .championship{width:min(14vw,6.9vh);height:min(14vw,6.9vh)}
+ .ranking .tender{margin-top:.73vh}
+ .trials .province .medal{width:1.24em;height:1.24em;top:.29em;right:.4em}
+}
+
+@media(max-aspect-ratio:10999/10000) and (max-width:595px){
+ .ranking.debrief .run-actions{gap:1.02em}
+ .ranking .run-actions .detours{gap:1em}
+ .ranking.debrief .run-actions .gold.passage{min-width:8.9em;padding:0 .65em}
+ .ranking.debrief .run-actions .link{padding-inline:.12em;letter-spacing:.011em}
+ .ranking .detours .link:first-child .icon{display:none}
+}
+@media(max-width:340px){
+ .ranking .detours .link .icon{display:none}
+ .ranking.debrief .run-actions .gold.passage{min-width:8.53em}
+}
+.dive-record:has(.rest-rule) .resume-job{margin-top:1.13em;margin-bottom:.33em}
+@media(max-height:560px){
+ .dive-record:has(.rest-rule) .resume-job{margin-top:.57em;margin-bottom:.21em}
+}
+
+/* Preserve the clock footprint on narrow screens. */
+#hud.contract .timepiece:has(.pace){flex-direction:column;align-items:end;gap:.26em}
+#hud .timepiece small.pace{font:600 1em/1 var(--number);gap:.39em;text-shadow:0 1px 4px #001523,0 1px 9px #00213a;color:#ffe1a1}
+#hud .timepiece .pace:before{content:none}
+#hud .timepiece .pace span{font:600 max(11px,.79em)/1.14 var(--cjk);letter-spacing:.08em}
+#hud .timepiece .pace b{font-size:1.23em;letter-spacing:.018em;font-variant-numeric:tabular-nums}
+#hud .timepiece .pace[data-lead=ahead]{color:#a1fff0}
+#hud .timepiece .pace[data-lead=behind]{color:#ffbc9c}
+#hud .timepiece .pace[data-lead=level]{color:#d9f4fd}
+#hud .timepiece .pace[data-lead=record]{color:#ffe080;filter:drop-shadow(0 1px 6px #df9d3d69)}
