@@ -1,0 +1,23 @@
+潮猎 · 学海奇航 | TIDEHUNT 1.7.0
+Copyright (C) 2027 zh1peng
+SPDX-License-Identifier: GPL-3.0-only
+Corresponding source and build instructions: https://github.com/zh1peng/tidehunt-edu
+
+The original program code in this project is free software. You can
+redistribute it and/or modify it under the terms of version 3 of the
+GNU General Public License as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY, without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+for more details. A copy is provided in LICENSE and in the web edition's
+NOTICE.txt. See https://www.gnu.org/licenses/gpl-3.0.html.
+
+The grant covers original program code, including game logic, UI code,
+build scripts and tests. It does not grant separate rights in artwork,
+music, sound recordings, narration, educational text or question content.
+Third-party components, fonts and other separately licensed materials
+retain their own terms. See docs/NOTICE.txt and the project README.
+
+本项目原创程序代码采用 GNU GPL 第 3 版（仅此版本）。美术、音乐、音效、
+配音、题目文本等内容保留各自权利。第三方组件与字体遵循各自许可。

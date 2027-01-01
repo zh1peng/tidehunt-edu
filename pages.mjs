@@ -103,6 +103,7 @@ for(const f of media)add('media/'+f,await readFile(new URL('media/'+f,project)))
 const copyright=['three','@fontsource/barlow','@fontsource/barlow-condensed','@fontsource/noto-serif-sc']
 const notices=await Promise.all(copyright.map(async n=>n+'\n'+await read('node_modules/'+n+'/LICENSE')))
 if(edu)notices.push(await read('licenses/Voice-Notice.txt'),await read('licenses/Apache-2.0.txt'))
+notices.unshift(await read('../CODE-NOTICE.txt'),await read('../LICENSE'))
 add('NOTICE.txt',notices.join('\n\n'))
 const csp="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' blob:"
 const html=(await read('index.html')).replace('<meta charset="utf-8">',`<meta charset="utf-8">
